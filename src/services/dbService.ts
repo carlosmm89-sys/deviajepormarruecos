@@ -259,7 +259,12 @@ export const dbService = {
     else query = query.eq('slug', slugOrId);
     
     const { data, error } = await query.single();
-    if (error) return null;
+    if (error) {
+      // Solo «no existe» (PGRST116) devuelve null; un fallo de red o un límite se lanza, para no mostrar
+      // «Artículo no encontrado» a Google por un error pasajero (Search Console lo marcaba como Soft 404).
+      if ((error as any).code === 'PGRST116') return null;
+      throw error;
+    }
     return adminView ? data : applyTranslations(data); // Admin view needs raw translations object
   },
   saveBlogPost: async (post: Partial<BlogPost>): Promise<BlogPost> => {

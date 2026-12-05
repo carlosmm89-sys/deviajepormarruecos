@@ -25,7 +25,12 @@ export default function BlogPostDetail() {
     const fetchPost = async () => {
       if (slug) {
         try {
-          const data = await dbService.getBlogPost(slug);
+          // Hasta 3 intentos si falla la conexión (no si el artículo no existe)
+          let data: BlogPost | null = null;
+          for (let attempt = 0; ; attempt++) {
+            try { data = await dbService.getBlogPost(slug); break; }
+            catch (e) { if (attempt >= 2) throw e; await new Promise(r => setTimeout(r, 1500)); }
+          }
           setPost(data);
           if (data && data.id) {
             if (data.content) {
