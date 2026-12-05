@@ -228,9 +228,9 @@ export default function CookieBanner() {
       )}
 
       {showBanner && !showSettings && (
-        <div className="fixed bottom-0 left-0 right-0 z-[90] p-4 sm:p-6 pb-6 pointer-events-none animate-fade-in-up">
-          <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-100 p-5 sm:p-6 pointer-events-auto">
-            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-5 lg:gap-8">
+        <div className="fixed bottom-0 left-0 right-0 z-[90] p-2 sm:p-6 sm:pb-6 pointer-events-none animate-fade-in-up">
+          <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-100 p-3 sm:p-6 pointer-events-auto">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-3 sm:gap-5 lg:gap-8">
               
               <div className="flex-1 flex gap-4">
                 <div className="hidden sm:flex flex-shrink-0 mt-1">
@@ -238,30 +238,33 @@ export default function CookieBanner() {
                     <Cookie className="h-6 w-6 text-brand-primary" />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <h3 className="text-gray-900 font-bold text-lg">{tr({ es: 'Respetamos tu privacidad', en: 'We respect your privacy', fr: 'Nous respectons votre vie privée' })}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed pr-0 md:pr-4">
+                <div className="space-y-1 sm:space-y-2">
+                  <h3 className="hidden sm:block text-gray-900 font-bold text-lg">{tr({ es: 'Respetamos tu privacidad', en: 'We respect your privacy', fr: 'Nous respectons votre vie privée' })}</h3>
+                  <p className="sm:hidden text-gray-600 text-xs leading-snug">
+                    {tr({ es: 'Usamos cookies para que la web funcione, analizar las visitas y la publicidad. Tú eliges.', en: 'We use cookies to make the site work, analyse visits and for advertising. You choose.', fr: 'Nous utilisons des cookies pour le fonctionnement du site, l’analyse des visites et la publicité. À vous de choisir.' })}
+                  </p>
+                  <p className="hidden sm:block text-gray-600 text-sm leading-relaxed pr-0 md:pr-4">
                     {tr({ es: 'Utilizamos cookies para garantizar el funcionamiento de la web, personalizar nuestros servicios y ofrecerte contenido útil mediante el análisis de la forma en que interactúas con nuestro sitio web, cumpliendo con la normativa del Consent Mode.', en: 'We use cookies to make the website work, personalise our services and offer you useful content by analysing how you interact with our website, in line with Consent Mode rules.', fr: 'Nous utilisons des cookies pour faire fonctionner le site, personnaliser nos services et vous proposer un contenu utile en analysant votre utilisation du site, conformément au Consent Mode.' })}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto flex-shrink-0">
+              <div className="flex flex-row gap-2 sm:gap-3 w-full lg:w-auto flex-shrink-0">
                 <button
                   onClick={() => setShowSettings(true)}
-                  className="px-5 py-2.5 text-sm font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-xl hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 text-center"
+                  className="flex-1 sm:flex-none px-2 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-xl hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 text-center"
                 >
                   {tr({ es: 'Configurar', en: 'Settings', fr: 'Paramètres' })}
                 </button>
                 <button
                   onClick={handleRejectAll}
-                  className="px-5 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 whitespace-nowrap text-center"
+                  className="flex-1 sm:flex-none px-2 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 whitespace-nowrap text-center"
                 >
                   {tr({ es: 'Rechazar', en: 'Reject', fr: 'Refuser' })}
                 </button>
                 <button
                   onClick={handleAcceptAll}
-                  className="px-6 py-2.5 text-sm font-medium text-white bg-brand-primary shadow-sm rounded-xl hover:shadow hover:bg-brand-primary/90 transition-all focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 whitespace-nowrap text-center"
+                  className="flex-1 sm:flex-none px-2 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white bg-brand-primary shadow-sm rounded-xl hover:shadow hover:bg-brand-primary/90 transition-all focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 whitespace-nowrap text-center"
                 >
                   {tr({ es: 'Aceptar todas', en: 'Accept all', fr: 'Tout accepter' })}
                 </button>
