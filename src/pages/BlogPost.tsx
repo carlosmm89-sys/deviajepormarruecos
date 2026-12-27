@@ -45,6 +45,9 @@ export default function BlogPostDetail() {
               setProcessedContent(newContent);
             }
             
+            // El artículo ya se puede leer: no esperar a los artículos y tours relacionados (van al final de la página)
+            setLoading(false);
+
             dbService.incrementBlogViews(data.id);
             const [allPosts, allTours] = await Promise.all([
               dbService.getBlogPosts(),

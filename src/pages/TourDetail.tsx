@@ -98,6 +98,10 @@ export default function TourDetail() {
             navigate(`/tours/${t.slug}`, { replace: true });
           }
 
+          // La ficha ya se puede ver: los tours y artículos relacionados se cargan después (van al final de la página)
+          setLoading(false);
+          if (!t) return;
+
           const allTours = await dbService.getTours();
           const rt = allTours.filter(x => x.id !== t.id && x.is_active && x.category === t.category);
           setRelatedTours(rt.sort(() => 0.5 - Math.random()).slice(0, 3));

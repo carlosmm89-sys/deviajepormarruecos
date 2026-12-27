@@ -242,13 +242,16 @@ export const dbService = {
   
   // Blog
   getBlogPosts: async (adminView = false): Promise<BlogPost[]> => {
-    let query = (await getSupabase()).from('blog_posts').select('*').order('published_at', { ascending: false });
+    // Listados públicos: sin el texto completo de cada artículo (y las traducciones, solo si hacen falta)
+    const listColumns = 'id,slug,category,title,excerpt,cover_image,author,published_at,is_published,views' + (currentLang() === 'es' ? '' : ',translations');
+    let query = (await getSupabase()).from('blog_posts').select(adminView ? '*' : listColumns).order('published_at', { ascending: false });
     if (!adminView) {
       query = query.eq('is_published', true);
     }
     const { data, error } = await query;
     if (error) throw error;
-    return adminView ? data : applyTranslations(data); // Admin view needs raw translations object to edit it
+    const posts = (data || []) as unknown as BlogPost[];
+    return adminView ? posts : applyTranslations(posts); // Admin view needs raw translations object to edit it
   },
   getBlogPost: async (slugOrId: string, adminView = false): Promise<BlogPost | null> => {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId);
